@@ -87,8 +87,8 @@ def merge_small_faces(mesh, thres=1e-5):
 
     new_mesh = trimesh.Trimesh(vertices=new_vertices, faces=faces, postprocess=False)
     new_mesh.remove_unreferenced_vertices()
-    new_mesh.remove_degenerate_faces()
-    new_mesh.remove_duplicate_faces()
+    new_mesh.update_faces(new_mesh.nondegenerate_faces())
+    new_mesh.update_faces(new_mesh.unique_faces())
     
     return new_mesh
 
